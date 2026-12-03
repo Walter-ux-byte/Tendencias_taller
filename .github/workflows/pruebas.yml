@@ -1,0 +1,33 @@
+name: Pruebas
+on:
+  push:
+    branches: "main" 
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    #Levantar maquina virtual 
+    runs-on: ubuntu-latest
+    steps:
+    
+    #1. Descargar el codigo del repositorio
+    - name : Descargar el codigo del repositorio
+      uses: actions/checkout@v4
+
+    #2. Configurar python, instalar y configurar
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v3
+      with:
+        python-version: "3.10"
+
+    #3. Instalar dependencias 
+    - name: Install dependencies
+      run:  pip install -r requirements.txt
+
+    #4. Ejecutar pruebas 
+    - name: Test with pytest
+      run: pytest -v
+    
+    #5. Crear la imagen 
